@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Christian Bible Presentation</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Georgia', serif;
+}
+
+body{
+    overflow:hidden;
+    background:black;
+    color:white;
+}
+
+/* ================= GENERAL SCREEN ================= */
+.screen{
+    position:fixed;
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:40px;
+    transition:1s ease;
+}
+
+/* ================= INTRO ================= */
+#intro{
+    background:radial-gradient(circle at center,#111,#000 80%);
+    animation:fadeOutIntro 2s ease 4s forwards;
+    z-index:3;
+}
+
+#intro h1{
+    font-size:50px;
+    letter-spacing:3px;
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{ text-shadow:0 0 20px gold;}
+    to{ text-shadow:0 0 60px gold;}
+}
+
+@keyframes fadeOutIntro{
+    to{
+        opacity:0;
+        visibility:hidden;
+    }
+}
+
+/* ================= MESSAGE ================= */
+#message{
+    background:linear-gradient(to bottom,#000,#111,#000);
+    opacity:0;
+    visibility:hidden;
+}
+
+#message.active{
+    opacity:1;
+    visibility:visible;
+}
+
+#message p{
+    max-width:850px;
+    font-size:24px;
+    line-height:1.8;
+}
+
+.nextBtn{
+    margin-top:40px;
+    padding:18px 40px;
+    border:none;
+    border-radius:50px;
+    background:gold;
+    color:black;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.nextBtn:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 30px gold;
+}
+
+/* ================= CINEMA MAIN ================= */
+#main{
+    background:
+        radial-gradient(circle at center, rgba(0,0,0,0.98), #000 85%),
+        repeating-linear-gradient(
+            0deg,
+            rgba(255,215,0,0.15) 0px,
+            rgba(255,215,0,0.15) 2px,
+            transparent 2px,
+            transparent 60px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            rgba(255,215,0,0.15) 0px,
+            rgba(255,215,0,0.15) 2px,
+            transparent 2px,
+            transparent 60px
+        );
+    opacity:0;
+    visibility:hidden;
+}
+
+#main.active{
+    opacity:1;
+    visibility:visible;
+}
+
+/* SUPER THICK CINEMA CARD */
+.cinema-card{
+    width:95%;
+    max-width:1100px;
+    padding:80px;
+    border-radius:25px;
+    background:rgba(0,0,0,0.85);
+    border:4px solid gold;
+    box-shadow:
+        0 0 40px gold,
+        0 0 100px rgba(255,215,0,0.5);
+    animation:fadeInVerse 1s ease;
+    overflow-y:auto;
+    max-height:75vh;
+}
+
+@keyframes fadeInVerse{
+    from{opacity:0; transform:scale(0.95);}
+    to{opacity:1; transform:scale(1);}
+}
+
+#verse{
+    font-size:28px;
+    line-height:2.1;
+    margin-bottom:30px;
+}
+
+#reference{
+    font-style:italic;
+    color:gold;
+    font-size:22px;
+    margin-bottom:40px;
+}
+
+.controls{
+    margin-top:30px;
+}
+
+button.control{
+    padding:18px 40px;
+    margin:12px;
+    border:none;
+    border-radius:50px;
+    background:#111;
+    color:gold;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+    border:2px solid gold;
+}
+
+button.control:hover{
+    background:gold;
+    color:black;
+    box-shadow:0 0 25px gold;
+}
+
+/* Progress bar */
+.progress{
+    position:absolute;
+    bottom:0;
+    left:0;
+    height:8px;
+    width:0%;
+    background:gold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro" class="screen">
+    <h1>WELCOME TO MY OWN<br>BIBLE VERSE<br>MAM JAMAICA ✨</h1>
+</div>
+
+<!-- MESSAGE -->
+<div id="message" class="screen">
+    <p>
+    Hello Mam Jamaica, I noticed that I haven't created a Bible verse
+    in second quarter or first quarter, but here it is now.
+    I hope it is good Mam Jamaica.
+    Made with love and faith in Jesus Christ. ❤️✝
+    </p>
+    <button class="nextBtn" onclick="goToMain()">Next ➜</button>
+</div>
+
+<!-- MAIN -->
+<div id="main" class="screen">
+    <div class="cinema-card">
+        <div id="verse"></div>
+        <div id="reference"></div>
+
+        <div class="controls">
+            <button class="control" onclick="prevVerse()">⏮ Back</button>
+            <button class="control" onclick="randomVerse()">🔀 Random</button>
+            <button class="control" onclick="nextVerse()">Next ⏭</button>
+        </div>
+    </div>
+    <div class="progress" id="progressBar"></div>
+</div>
+
+<script>
+
+setTimeout(()=>{
+    document.getElementById("message").classList.add("active");
+},4000);
+
+function goToMain(){
+    document.getElementById("message").classList.remove("active");
+    document.getElementById("main").classList.add("active");
+}
+
+const verses = [
+
+{ text:`For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.`, reference:"John 3:16 (KJV)" },
+
+{ text:`I am the way, the truth, and the life: no man cometh unto the Father, but by me.`, reference:"John 14:6 (KJV)" },
+
+{ text:`The Lord is my shepherd; I shall not want. He maketh me to lie down in green pastures: he leadeth me beside the still waters.`, reference:"Psalm 23:1-2 (KJV)" },
+
+{ text:`I can do all things through Christ which strengtheneth me.`, reference:"Philippians 4:13 (KJV)" },
+
+{ text:`Trust in the Lord with all thine heart; and lean not unto thine own understanding. In all thy ways acknowledge him, and he shall direct thy paths.`, reference:"Proverbs 3:5-6 (KJV)" },
+
+{ text:`But God commendeth his love toward us, in that, while we were yet sinners, Christ died for us.`, reference:"Romans 5:8 (KJV)" },
+
+{ text:`The Lord bless thee, and keep thee: The Lord make his face shine upon thee, and be gracious unto thee.`, reference:"Numbers 6:24-25 (KJV)" },
+
+{ text:`Let not your heart be troubled: ye believe in God, believe also in me.`, reference:"John 14:1 (KJV)" },
+
+{ text:`The Lord is my light and my salvation; whom shall I fear?`, reference:"Psalm 27:1 (KJV)" },
+
+{ text:`Cast thy burden upon the Lord, and he shall sustain thee.`, reference:"Psalm 55:22 (KJV)" },
+
+{ text:`Be strong and of a good courage; be not afraid, neither be thou dismayed: for the Lord thy God is with thee whithersoever thou goest.`, reference:"Joshua 1:9 (KJV)" },
+
+{ text:`Jesus Christ the same yesterday, and to day, and for ever.`, reference:"Hebrews 13:8 (KJV)" },
+
+{ text:`Blessed are the pure in heart: for they shall see God.`, reference:"Matthew 5:8 (KJV)" },
+
+{ text:`Seek ye first the kingdom of God, and his righteousness; and all these things shall be added unto you.`, reference:"Matthew 6:33 (KJV)" },
+
+{ text:`The Lord is good, a strong hold in the day of trouble; and he knoweth them that trust in him.`, reference:"Nahum 1:7 (KJV)" },
+
+{ text:`Delight thyself also in the Lord; and he shall give thee the desires of thine heart.`, reference:"Psalm 37:4 (KJV)" },
+
+{ text:`Thy word is a lamp unto my feet, and a light unto my path.`, reference:"Psalm 119:105 (KJV)" },
+
+{ text:`Be still, and know that I am God.`, reference:"Psalm 46:10 (KJV)" },
+
+{ text:`Create in me a clean heart, O God; and renew a right spirit within me.`, reference:"Psalm 51:10 (KJV)" },
+
+{ text:`The Lord is nigh unto them that are of a broken heart.`, reference:"Psalm 34:18 (KJV)" },
+
+{ text:`Blessed are they that mourn: for they shall be comforted.`, reference:"Matthew 5:4 (KJV)" },
+
+{ text:`Come unto me, all ye that labour and are heavy laden, and I will give you rest.`, reference:"Matthew 11:28 (KJV)" },
+
+{ text:`With men this is impossible; but with God all things are possible.`, reference:"Matthew 19:26 (KJV)" },
+
+{ text:`The name of the Lord is a strong tower: the righteous runneth into it, and is safe.`, reference:"Proverbs 18:10 (KJV)" },
+
+{ text:`Rejoice in the Lord alway: and again I say, Rejoice.`, reference:"Philippians 4:4 (KJV)" },
+
+{ text:`If God be for us, who can be against us?`, reference:"Romans 8:31 (KJV)" },
+
+{ text:`For we walk by faith, not by sight.`, reference:"2 Corinthians 5:7 (KJV)" },
+
+{ text:`Set your affection on things above, not on things on the earth.`, reference:"Colossians 3:2 (KJV)" },
+
+{ text:`The Lord shall fight for you, and ye shall hold your peace.`, reference:"Exodus 14:14 (KJV)" },
+
+{ text:`Wait on the Lord: be of good courage, and he shall strengthen thine heart.`, reference:"Psalm 27:14 (KJV)" },
+
+{ text:`Bless the Lord, O my soul: and all that is within me, bless his holy name.`, reference:"Psalm 103:1 (KJV)" },
+
+{ text:`The joy of the Lord is your strength.`, reference:"Nehemiah 8:10 (KJV)" },
+
+{ text:`Faith is the substance of things hoped for, the evidence of things not seen.`, reference:"Hebrews 11:1 (KJV)" },
+
+{ text:`Above all things have fervent charity among yourselves: for charity shall cover the multitude of sins.`, reference:"1 Peter 4:8 (KJV)" },
+
+{ text:`Let all that ye do be done with charity.`, reference:"1 Corinthians 16:14 (KJV)" },
+
+{ text:`The Lord is gracious, and full of compassion; slow to anger, and of great mercy.`, reference:"Psalm 145:8 (KJV)" },
+
+{ text:`Humble yourselves therefore under the mighty hand of God, that he may exalt you in due time.`, reference:"1 Peter 5:6 (KJV)" },
+
+{ text:`Pray without ceasing.`, reference:"1 Thessalonians 5:17 (KJV)" },
+
+{ text:`Giving thanks always for all things unto God and the Father in the name of our Lord Jesus Christ.`, reference:"Ephesians 5:20 (KJV)" },
+
+{ text:`But they that wait upon the Lord shall renew their strength; they shall mount up with wings as eagles.`, reference:"Isaiah 40:31 (KJV)" },
+
+{ text:`For the wages of sin is death; but the gift of God is eternal life through Jesus Christ our Lord.`, reference:"Romans 6:23 (KJV)" },
+
+{ text:`Grace be with you all. Amen.`, reference:"Revelation 22:21 (KJV)" }
+
+];
+
+let currentIndex=0;
+let timer;
+let progress=0;
+
+function showVerse(index){
+    document.getElementById("verse").innerText=verses[index].text;
+    document.getElementById("reference").innerText=verses[index].reference;
+    resetTimer();
+}
+
+function nextVerse(){
+    currentIndex=(currentIndex+1)%verses.length;
+    showVerse(currentIndex);
+}
+
+function prevVerse(){
+    currentIndex=(currentIndex-1+verses.length)%verses.length;
+    showVerse(currentIndex);
+}
+
+function randomVerse(){
+    currentIndex=Math.floor(Math.random()*verses.length);
+    showVerse(currentIndex);
+}
+
+function startTimer(){
+    progress=0;
+    const bar=document.getElementById("progressBar");
+    timer=setInterval(()=>{
+        progress+=100/60;
+        bar.style.width=progress+"%";
+        if(progress>=100){
+            nextVerse();
+        }
+    },1000);
+}
+
+function resetTimer(){
+    clearInterval(timer);
+    document.getElementById("progressBar").style.width="0%";
+    startTimer();
+}
+
+showVerse(currentIndex);
+startTimer();
+
+</script>
+
+</body>
+</html>
